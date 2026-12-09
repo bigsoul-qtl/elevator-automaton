@@ -1,92 +1,113 @@
 <!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body>
 
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Inter:wght@400;600&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&family=Cormorant:wght@600;700&family=Share+Tech+Mono&display=swap">
 <style>
-/* layout: building cutaway left, automaton control room right; hot pink marks whatever is active */
-:root{color-scheme:light;--bg:#fff1f6;--panel:#ffffff;--panel2:#ffe6f0;--line:#f6c9dc;--fg:#3a0f2c;--mut:#9b6584;--pk:#ec4899;--pkd:#be185d;--pkg:rgba(236,72,153,.42);--ok:#15803d;--door1:#fff1f7;--door2:#f6b9d1;--H:46px;--P:1200ms;--disp:'Chakra Petch',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace}
+/* layout: 2000s gothic homepage. A banner, three numbered steps, then framed boxes. Violet glows on near-black. */
+:root{color-scheme:dark;--bg:#07030c;--box:#0f0620;--box2:#1a0b33;--ink:#f3eaff;--mut:#b9a3de;--v1:#6d28d9;--v2:#a855f7;--v3:#d8b4fe;--glow:rgba(168,85,247,.55);--edge:#4b2d7a;--H:46px;--P:1200ms;
+ --serif:Cormorant,"Palatino Linotype","Book Antiqua",Georgia,serif;--body:Verdana,Tahoma,"DejaVu Sans",sans-serif;--black:UnifrakturCook,"Old English Text MT",Georgia,serif;--led:"Share Tech Mono","Courier New",monospace}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(1200px 500px at 20% -10%,#ffd3e6,transparent),radial-gradient(900px 500px at 100% 0%,#ffe0f0,transparent),var(--bg);background-color:var(--bg);color:var(--fg);font:14px/1.45 Inter,system-ui,sans-serif;padding-block:16px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-main{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
-h1{font:700 26px var(--disp);margin:0;letter-spacing:.02em;color:var(--pkd)}h2{font:700 13px var(--disp);letter-spacing:.12em;text-transform:uppercase;color:var(--pkd);margin:0 0 10px}p{margin:0}
-.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.bar .sp{flex:1}
-button{font:600 13px Inter,sans-serif;color:var(--fg);background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer;transition:all .15s}
-button:hover{border-color:var(--pk);box-shadow:0 2px 10px var(--pkg)}button:focus-visible,select:focus-visible{outline:3px solid var(--pk);outline-offset:1px}
-button.on{border-color:var(--pk);color:#fff;background:var(--pk)}
-button.main{background:linear-gradient(135deg,#f472b6,#db2777);color:#fff;border-color:transparent}
-select{font:600 13px Inter,sans-serif;color:var(--fg);background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 12px}
-.cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:12px;align-items:start}
+body{margin:0;color:var(--ink);font:15px/1.6 var(--body);padding-block:14px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+ background-color:var(--bg);
+ background-image:radial-gradient(circle at 20% 30%,rgba(216,180,254,.55) 0 1px,transparent 2px),radial-gradient(circle at 72% 62%,rgba(168,85,247,.5) 0 1px,transparent 2px),radial-gradient(circle at 42% 84%,rgba(255,255,255,.35) 0 1px,transparent 2px),linear-gradient(#09030f,#170628 45%,#09030f);
+ background-size:150px 150px,210px 210px,97px 97px,auto}
+::-webkit-scrollbar{width:12px;height:12px}::-webkit-scrollbar-track{background:#0a0414}::-webkit-scrollbar-thumb{background:#4b2d7a;border:2px outset #7c3aed}
+main{max-width:1160px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+p{margin:0}
+.banner{display:flex;align-items:center;gap:14px;border:3px ridge var(--v1);background:linear-gradient(#26104a,#0f0620);padding:10px 16px;box-shadow:0 0 22px var(--glow),inset 0 0 26px rgba(109,40,217,.35)}
+.banner .orn{font:700 38px/1 var(--serif);color:var(--v2);text-shadow:0 0 12px var(--v2)}
+.banner .t{flex:1;text-align:center;min-width:0}
+h1{font:700 clamp(30px,6vw,52px)/1.1 var(--black);margin:0;color:var(--v3);text-shadow:0 0 14px var(--v2),0 2px 0 #000}
+.sub{font:700 clamp(14px,2.4vw,19px) var(--serif);letter-spacing:.22em;text-transform:uppercase;color:var(--mut)}
+.rule{display:flex;align-items:center;gap:12px;color:var(--v2);font:700 20px var(--serif)}
+.rule::before,.rule::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,transparent,var(--v1),transparent)}
+button{font:700 13px var(--body);color:var(--ink);background:linear-gradient(#5b2aa8,#2b1155);border:2px outset #a78bfa;padding:8px 14px;cursor:pointer;border-radius:0}
+button:hover{background:linear-gradient(#7336d4,#3a1771);box-shadow:0 0 12px var(--glow)}
+button:active{border-style:inset}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--v3);outline-offset:2px}
+button.on{background:linear-gradient(#d8b4fe,#a855f7);color:#14052a}
+button.big{font-size:15px;padding:10px 20px}
+select{font:700 14px var(--body);color:var(--ink);background:#0a0414;border:2px inset #7c3aed;padding:7px 10px;border-radius:0}
+.box{background:var(--box);border:3px ridge var(--v1);padding:14px;min-width:0;box-shadow:0 0 18px rgba(124,58,237,.4),inset 0 0 22px rgba(109,40,217,.22)}
+h2,summary{font:700 20px var(--serif);letter-spacing:.14em;text-transform:uppercase;color:#ecd9ff;text-shadow:0 0 8px var(--v2);margin:-14px -14px 14px;padding:6px 14px;background:linear-gradient(#3b1b6e,#1d0b3b);border-bottom:2px solid var(--v2)}
+summary{cursor:pointer;margin:-14px;list-style:none}summary::before{content:"† ";color:var(--v2)}details[open] summary{margin-bottom:14px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;counter-reset:s}
+@media(max-width:760px){.steps{grid-template-columns:1fr}}
+.steps p{border:1px solid var(--edge);background:var(--box2);padding:10px 12px;font-size:15px}
+.form{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.form label{font:700 16px var(--serif);letter-spacing:.12em;text-transform:uppercase;color:var(--v3)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.led{font:400 22px var(--led);color:var(--v3);background:#040109;border:2px inset #6d28d9;padding:2px 12px;text-shadow:0 0 8px var(--v2);margin-left:auto;font-variant-numeric:tabular-nums}
+.cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:14px;align-items:start}
 @media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px;min-width:0;box-shadow:0 6px 24px rgba(219,39,119,.08)}
-.stack{display:flex;flex-direction:column;gap:12px;min-width:0}
+.stack{display:flex;flex-direction:column;gap:14px;min-width:0}
+/* building */
 #wrap{display:grid;grid-template-columns:30px 80px repeat(4,minmax(0,1fr));column-gap:8px}
-.disp{font:700 20px var(--disp);color:#ff8fc4;background:#3a0f2c;border:1px solid #6b2150;border-radius:8px;text-align:center;padding:2px 0;text-shadow:0 0 8px rgba(255,143,196,.7);font-variant-numeric:tabular-nums}
-.dsel{outline:2px solid var(--pk);outline-offset:1px}
+.disp{font:400 24px var(--led);color:var(--v3);background:#040109;border:2px inset #6d28d9;text-align:center;text-shadow:0 0 9px var(--v2);font-variant-numeric:tabular-nums;line-height:1.3}
+.dsel{outline:2px solid var(--v3);outline-offset:1px}
 #bld{position:relative;height:calc(var(--H)*12);grid-column:1/-1;margin-top:8px}
-.fl{position:absolute;left:0;right:0;height:var(--H);border-bottom:1px dashed var(--line);display:flex;align-items:center}
-.fl b{width:30px;text-align:right;font:700 14px var(--disp);color:var(--mut);font-variant-numeric:tabular-nums}
-.hall{margin-left:8px;width:28px;height:28px;padding:0;border-radius:50%;background:#fff;border:2px solid var(--line);position:relative;flex:none}
-.hall::after{content:"";position:absolute;inset:7px;border-radius:50%;background:var(--line)}
-.hall.on{border-color:var(--pk);box-shadow:0 0 12px var(--pkg)}.hall.on::after{inset:3px;background:var(--pk)}
-.hall i{position:absolute;inset:0;z-index:1;line-height:24px;text-align:center;font:700 10px var(--disp);color:#fff;font-style:normal}
-.wt{margin-left:5px;font:700 10px var(--mono);color:var(--pkd);background:var(--panel2);border-radius:99px;padding:1px 6px;white-space:nowrap;overflow:hidden;max-width:44px}
+.fl{position:absolute;left:0;right:0;height:var(--H);border-bottom:1px dashed var(--edge);display:flex;align-items:center}
+.fl b{width:30px;text-align:right;font:700 16px var(--serif);color:var(--mut);font-variant-numeric:tabular-nums}
+.hall{margin-left:8px;width:28px;height:28px;padding:0;border-radius:50%;background:#0a0414;border:2px solid var(--edge);position:relative;flex:none}
+.hall::after{content:"";position:absolute;inset:7px;border-radius:50%;background:var(--edge)}
+.hall.on{border-color:var(--v3);box-shadow:0 0 14px var(--v2)}.hall.on::after{inset:3px;background:var(--v2)}
+.hall i{position:absolute;inset:0;z-index:1;line-height:24px;text-align:center;font:700 10px var(--body);color:#fff;font-style:normal}
+.wt{margin-left:5px;font:700 11px var(--body);color:var(--v3);background:#2a1050;padding:1px 6px;white-space:nowrap;overflow:hidden;max-width:44px}
 .wt:empty{display:none}
-.shaft{position:absolute;top:0;bottom:0;background:linear-gradient(90deg,#f4d3e3,#fde9f2 50%,#f4d3e3);border-inline:2px solid #ecb4cd;border-radius:4px}
-.cab{position:absolute;left:5%;width:90%;height:calc(var(--H) - 6px);margin-top:3px;border-radius:7px;background:linear-gradient(#f9c4d9,#e07ba2);border:1px solid #c8507f;box-shadow:0 5px 14px rgba(190,24,93,.35);cursor:pointer;overflow:hidden;padding:0;transition:top calc(var(--P)*.8) linear}
-.cab:hover{box-shadow:0 5px 14px rgba(190,24,93,.35)}
-.cab.sel{box-shadow:0 0 0 2px var(--pkd),0 0 18px var(--pkg)}
-.cab .in{position:absolute;left:8%;right:8%;top:5px;bottom:0;background:linear-gradient(#fff8e1,#ffc4dc);border-radius:3px 3px 0 0;display:flex;align-items:flex-end;justify-content:center;gap:4px;padding-bottom:1px}
-.pp{width:9px;height:17px;background:var(--pkd);border-radius:5px 5px 2px 2px;position:relative;flex:none}
-.pp::before{content:"";position:absolute;left:1px;top:-6px;width:7px;height:7px;border-radius:50%;background:var(--pkd)}
-.cab .d{position:absolute;top:5px;bottom:0;width:46%;background:linear-gradient(90deg,var(--door1),var(--door2));transition:transform .5s ease;border:1px solid #d17aa0}
+.shaft{position:absolute;top:0;bottom:0;background:linear-gradient(90deg,#040109,#150a28 50%,#040109);border-inline:3px double #4b2d7a}
+.cab{position:absolute;left:5%;width:90%;height:calc(var(--H) - 6px);margin-top:3px;background:linear-gradient(#5b3a9a,#2a1250);border:2px outset #a78bfa;box-shadow:0 4px 14px rgba(0,0,0,.7);cursor:pointer;overflow:hidden;padding:0;transition:top calc(var(--P)*.8) linear}
+.cab:hover{box-shadow:0 4px 14px rgba(0,0,0,.7)}
+.cab.sel{box-shadow:0 0 0 2px var(--v3),0 0 18px var(--v2)}
+.cab .in{position:absolute;left:8%;right:8%;top:5px;bottom:0;background:linear-gradient(#f5ecff,#c9a6ff);display:flex;align-items:flex-end;justify-content:center;gap:4px;padding-bottom:1px}
+.pp{width:9px;height:17px;background:#2a1250;border-radius:5px 5px 2px 2px;position:relative;flex:none}
+.pp::before{content:"";position:absolute;left:1px;top:-6px;width:7px;height:7px;border-radius:50%;background:#2a1250}
+.cab .d{position:absolute;top:5px;bottom:0;width:46%;background:linear-gradient(90deg,#1b0d33,#33185e);transition:transform .5s ease;border:1px solid #7c3aed}
 .cab .d.l{left:4%}.cab .d.r{right:4%}
 .cab.open .d.l{transform:translateX(-95%)}.cab.open .d.r{transform:translateX(95%)}
 .cab .lamp{position:absolute;top:0;left:0;right:0;height:5px}
-.cab.moving .lamp{background:#fff;box-shadow:0 0 8px #fff}
-.cab .tag{position:absolute;right:5px;bottom:3px;font:700 10px var(--disp);color:var(--pkd);background:rgba(255,255,255,.88);border-radius:4px;padding:0 4px;z-index:2;white-space:nowrap}
-.legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;color:var(--mut);font-size:12px}
-.form{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.form label{font:600 12px var(--disp);color:var(--mut);letter-spacing:.06em}
-#pad{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:12px}
-#pad button{border-radius:10px}#pad button.on{background:var(--panel2);border-color:var(--pk);color:var(--pkd)}
+.cab.moving .lamp{background:var(--v3);box-shadow:0 0 8px var(--v3)}
+.cab .tag{position:absolute;right:4px;bottom:3px;font:700 10px var(--body);color:#fff;background:rgba(20,5,42,.85);padding:0 4px;z-index:2;white-space:nowrap}
+.note{margin-top:12px;color:var(--mut);font-size:13px}
+/* automaton */
 svg{width:100%;height:auto;display:block}
-.e{fill:none;stroke:#efb5cf;stroke-width:2;marker-end:url(#a);transition:stroke .15s}
-.e.on{stroke:var(--pk);stroke-width:4;marker-end:url(#b);filter:drop-shadow(0 0 5px var(--pk))}
-.nd circle.o{fill:#fff;stroke:#d98bb0;stroke-width:2;transition:all .25s}
-.nd.on circle.o{fill:#ffd3e6;stroke:var(--pk);stroke-width:4;filter:drop-shadow(0 0 12px var(--pk))}
-svg text{fill:var(--fg);text-anchor:middle;font-family:Inter,sans-serif}
-svg .big{font:700 20px var(--disp)}svg .sub{font-size:11.5px;fill:var(--mut)}svg .el{font:600 12px var(--mono);fill:var(--mut)}
-#dot{fill:var(--pkd);filter:drop-shadow(0 0 6px var(--pk))}
-.regs{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;margin-top:10px}
-.regs span{border:1px solid var(--line);border-radius:8px;text-align:center;font:700 12px var(--disp);padding:5px 0;color:var(--mut);transition:all .2s}
-.regs span.req{border-color:var(--pk);color:var(--pkd);background:var(--panel2);box-shadow:0 0 8px var(--pkg)}
-.regs span.here{background:var(--pkd);color:#fff;border-color:var(--pkd)}
-.tup{font:500 15px var(--mono);overflow-wrap:anywhere}
-.delta{font:500 12.5px var(--mono);color:var(--pkd);min-height:40px;overflow-wrap:anywhere;white-space:pre-line}
-.why{background:var(--panel2);border-radius:12px;padding:9px 12px;min-height:48px;margin-top:8px}
-.badge{display:inline-block;font:700 12px var(--disp);letter-spacing:.06em;padding:3px 10px;border-radius:99px;border:1px solid var(--line);color:var(--mut)}
-.badge.ok{color:var(--ok);border-color:var(--ok);background:#e9fbef}
-table{width:100%;border-collapse:collapse;font:500 12.5px var(--mono)}td{padding:5px 6px;border-top:1px solid var(--line)}tr{cursor:pointer}tr.on td{background:var(--panel2)}
-.st{font:700 11px var(--disp);padding:1px 8px;border-radius:99px;background:var(--panel2);color:var(--pkd)}.st.ride{background:var(--pk);color:#fff}.st.done{background:#e9fbef;color:var(--ok)}
+.e{fill:none;stroke:#4b2d7a;stroke-width:2;marker-end:url(#a);transition:stroke .15s}
+.e.on{stroke:var(--v3);stroke-width:4;marker-end:url(#b);filter:drop-shadow(0 0 6px var(--v2))}
+.nd circle.o{fill:#0a0414;stroke:#7c5ab8;stroke-width:2;transition:all .25s}
+.nd.on circle.o{fill:#3b1b6e;stroke:var(--v3);stroke-width:4;filter:drop-shadow(0 0 14px var(--v2))}
+svg text{fill:var(--ink);text-anchor:middle;font-family:var(--body)}
+svg .big{font:700 22px var(--serif)}svg .sub2{font-size:12px;fill:var(--mut)}svg .el{font:700 13px var(--body);fill:var(--mut)}
+#dot{fill:#fff;filter:drop-shadow(0 0 8px var(--v2))}
+.now{font:700 19px/1.4 var(--serif);color:#fff;text-shadow:0 0 8px var(--v2);min-height:56px;background:var(--box2);border:1px solid var(--edge);padding:10px 12px}
+#feed{list-style:none;margin:10px 0 0;padding:0;color:var(--mut);font-size:13.5px}
+#feed li{padding:4px 0;border-top:1px solid var(--edge)}
+table{width:100%;border-collapse:collapse;font-size:14px}td{padding:7px 8px;border-top:1px solid var(--edge)}tr.on td{background:var(--box2)}
+.st{font:700 12px var(--body);padding:2px 8px;border:1px solid var(--v2);color:var(--v3)}.st.ride{background:var(--v2);color:#14052a}.st.done{border-color:#86efac;color:#86efac}
+.regs{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;margin:10px 0}
+.regs span{border:1px solid var(--edge);text-align:center;font:700 13px var(--body);padding:4px 0;color:var(--mut)}
+.regs span.req{border-color:var(--v3);color:var(--v3);box-shadow:0 0 8px var(--glow)}.regs span.here{background:var(--v3);color:#14052a}
+.tup{font:400 17px var(--led);color:var(--v3);overflow-wrap:anywhere}
+.delta{font:400 15px var(--led);color:var(--mut);white-space:pre-line;overflow-wrap:anywhere}
+.badge{display:inline-block;font:700 13px var(--body);padding:3px 10px;border:1px solid var(--edge);color:var(--mut)}.badge.ok{color:#86efac;border-color:#86efac}
+#pad{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:10px 0}
+#pad button.on{background:linear-gradient(#d8b4fe,#a855f7);color:#14052a}
+.cols2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}@media(max-width:760px){.cols2{grid-template-columns:1fr}}
+.foot{text-align:center;color:var(--mut);font:600 15px var(--serif);letter-spacing:.2em}
 @media(prefers-reduced-motion:reduce){.cab,.cab .d{transition-duration:.01s}}
 </style>
 <main>
- <div class="bar"><h1 id="title"></h1><span class="sp"></span><button id="lang"></button></div>
- <p id="intro" style="color:var(--mut)"></p>
- <div class="bar"><button id="play" class="main"></button><button id="step"></button><button id="speed"></button><button id="demo"></button><button id="rand"></button><button id="reset"></button><span id="clock" style="color:var(--mut);font:600 13px var(--mono)"></span></div>
+ <header class="banner"><span class="orn">†</span><div class="t"><h1>Elevator Automaton</h1><p class="sub" id="sub"></p></div><button id="lang"></button></header>
+ <div class="steps"><p id="s1"></p><p id="s2"></p><p id="s3"></p></div>
+ <section class="box"><h2 id="hPax"></h2>
+  <div class="form"><label id="lbF" for="pf"></label><select id="pf"></select><label id="lbT" for="pt"></label><select id="pt"></select><button class="big" id="send"></button></div></section>
+ <div class="bar"><button id="play"></button><button id="step"></button><button id="speed"></button><button id="demo"></button><button id="rand"></button><button id="reset"></button><span class="led" id="clock"></span></div>
  <div class="cols">
+  <section class="box"><h2 id="hB"></h2>
+   <div id="wrap"><span></span><span></span><span class="disp" id="d0"></span><span class="disp" id="d1"></span><span class="disp" id="d2"></span><span class="disp" id="d3"></span><div id="bld"></div></div>
+   <p class="note" id="lg1"></p></section>
   <div class="stack">
-   <section class="panel"><h2 id="hB"></h2>
-    <div id="wrap"><span></span><span></span><span class="disp" id="d0"></span><span class="disp" id="d1"></span><span class="disp" id="d2"></span><span class="disp" id="d3"></span>
-     <div id="bld"></div></div>
-    <div class="legend"><span id="lg1"></span><span id="lg2"></span></div></section>
-   <section class="panel"><h2 id="hPax"></h2>
-    <div class="form"><label id="lbF" for="pf"></label><select id="pf"></select><label id="lbT" for="pt"></label><select id="pt"></select><button class="main" id="send"></button></div>
-    <h2 id="hP" style="margin:16px 0 0"></h2><div id="pad"></div></section>
-  </div>
-  <div class="stack">
-   <section class="panel"><h2 id="hA"></h2>
+   <section class="box"><h2 id="hA"></h2>
     <svg id="fsm" viewBox="0 -4 600 420" role="img" aria-label="State diagram">
-     <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#efb5cf"/></marker><marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ec4899"/></marker></defs>
-     <path d="M300 -2V30" stroke="#d98bb0" stroke-width="2" fill="none"/><path d="M294 28L300 36L306 28z" fill="#d98bb0"/>
+     <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4b2d7a"/></marker><marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d8b4fe"/></marker></defs>
+     <path d="M300 -2V30" stroke="#7c5ab8" stroke-width="2" fill="none"/><path d="M294 28L300 36L306 28z" fill="#7c5ab8"/>
      <path class="e" id="I-U" d="M264 70H110V162"/><path class="e" id="I-D" d="M336 70H490V162"/>
      <path class="e" id="U-OU" d="M92 232V327"/><path class="e" id="OU-U" d="M128 328V233"/>
      <path class="e" id="D-OD" d="M508 232V327"/><path class="e" id="OD-D" d="M472 328V233"/>
@@ -96,28 +117,30 @@ table{width:100%;border-collapse:collapse;font:500 12.5px var(--mono)}td{padding
      <path class="e" id="I-I" d="M318 39C365 -5 395 55 338 58"/>
      <path class="e" id="U-U" d="M133 172C165 125 200 175 148 193"/><path class="e" id="D-D" d="M467 172C435 125 400 175 452 193"/>
      <text class="el" x="187" y="62">A</text><text class="el" x="413" y="62">B</text>
-     <text class="el" x="68" y="285">хүрэв</text><text class="el" x="140" y="285">A</text><text class="el" x="532" y="285">хүрэв</text><text class="el" x="460" y="285">B</text>
+     <text class="el" x="64" y="285" id="x1"></text><text class="el" x="141" y="285">A</text><text class="el" x="536" y="285" id="x2"></text><text class="el" x="459" y="285">B</text>
      <text class="el" x="214" y="302">B</text><text class="el" x="386" y="302">A</text>
      <text class="el" x="232" y="198">∅</text><text class="el" x="368" y="198">∅</text>
-     <text class="el" x="22" y="196">f∈R</text><text class="el" x="408" y="14">R=∅</text>
-     <text class="el" x="195" y="148">явсаар</text><text class="el" x="405" y="148">явсаар</text>
-     <g class="nd" id="n-I"><circle class="o" cx="300" cy="70" r="36"/><circle cx="300" cy="70" r="30" fill="none" stroke="#d98bb0" stroke-width="1"/><text class="big" x="300" y="72">I</text><text class="sub" x="300" y="89" id="tI"></text></g>
-     <g class="nd" id="n-U"><circle class="o" cx="110" cy="200" r="36"/><text class="big" x="110" y="200">U ▲</text><text class="sub" x="110" y="218" id="tU"></text></g>
-     <g class="nd" id="n-D"><circle class="o" cx="490" cy="200" r="36"/><text class="big" x="490" y="200">D ▼</text><text class="sub" x="490" y="218" id="tD"></text></g>
-     <g class="nd" id="n-OU"><circle class="o" cx="110" cy="360" r="36"/><text class="big" x="110" y="360">OU</text><text class="sub" x="110" y="378" id="tOU"></text></g>
-     <g class="nd" id="n-OD"><circle class="o" cx="490" cy="360" r="36"/><text class="big" x="490" y="360">OD</text><text class="sub" x="490" y="378" id="tOD"></text></g>
+     <text class="el" x="22" y="196">f∈R</text>
+     <text class="el" x="195" y="148" id="x3"></text><text class="el" x="405" y="148" id="x4"></text>
+     <g class="nd" id="n-I"><circle class="o" cx="300" cy="70" r="36"/><circle cx="300" cy="70" r="30" fill="none" stroke="#7c5ab8" stroke-width="1"/><text class="big" x="300" y="72">I</text><text class="sub2" x="300" y="89" id="tI"></text></g>
+     <g class="nd" id="n-U"><circle class="o" cx="110" cy="200" r="36"/><text class="big" x="110" y="200">U ▲</text><text class="sub2" x="110" y="218" id="tU"></text></g>
+     <g class="nd" id="n-D"><circle class="o" cx="490" cy="200" r="36"/><text class="big" x="490" y="200">D ▼</text><text class="sub2" x="490" y="218" id="tD"></text></g>
+     <g class="nd" id="n-OU"><circle class="o" cx="110" cy="360" r="36"/><text class="big" x="110" y="360">OU</text><text class="sub2" x="110" y="378" id="tOU"></text></g>
+     <g class="nd" id="n-OD"><circle class="o" cx="490" cy="360" r="36"/><text class="big" x="490" y="360">OD</text><text class="sub2" x="490" y="378" id="tOD"></text></g>
      <circle id="dot" r="6" cx="-20" cy="-20"/>
     </svg>
-    <div class="why" id="why" aria-live="polite"></div>
-   </section>
-   <section class="panel"><h2 id="hS"></h2>
-    <div class="bar" style="justify-content:space-between;align-items:flex-start"><div><p class="tup" id="q"></p><p class="delta" id="dl"></p></div><span class="badge" id="acc"></span></div>
-    <div class="regs" id="regs"></div></section>
-   <section class="panel"><h2 id="hPL"></h2><table><tbody id="plist"></tbody></table></section>
-   <section class="panel"><h2 id="hAll"></h2><table><tbody id="all"></tbody></table></section>
+    <p class="note" id="lgA"></p></section>
+   <section class="box"><h2 id="hNow"></h2><p class="now" id="now" aria-live="polite"></p><ul id="feed"></ul></section>
   </div>
  </div>
- <section class="panel"><h2 id="hK"></h2><p id="kind" style="color:var(--mut)"></p></section>
+ <section class="box"><h2 id="hPL"></h2><table><tbody id="plist"></tbody></table></section>
+ <details class="box"><summary id="hMore"></summary>
+  <div class="cols2"><div><h2 id="hQ" style="font-size:16px;margin:0 0 8px;padding:3px 10px"></h2><div class="bar" style="justify-content:space-between"><p class="tup" id="q"></p><span class="badge" id="acc"></span></div><p class="delta" id="dl"></p><div class="regs" id="regs"></div><p class="note" id="lgR"></p>
+   <h2 id="hP" style="font-size:16px;margin:14px 0 8px;padding:3px 10px"></h2><div id="pad"></div></div>
+  <div><h2 id="hAll" style="font-size:16px;margin:0 0 8px;padding:3px 10px"></h2><table><tbody id="all"></tbody></table>
+   <h2 id="hK" style="font-size:16px;margin:14px 0 8px;padding:3px 10px"></h2><p id="kind" style="color:var(--mut)"></p></div></div>
+ </details>
+ <p class="foot">† † †</p>
 </main>
 <script>
 /*CORE*/
@@ -133,25 +156,60 @@ function delta(s,a){
 function eta(s,f){s=delta(s,f);let n=0;while(!(isOpen(s)&&s.f===f)){s=delta(s,"t");n++}return n}
 /*END*/
 const T={
-en:{title:"Elevator Automaton Live",lang:"Монгол",intro:"Send a passenger, for example from floor 8 to floor 1. The elevator comes to floor 8, the person boards and presses 1, and the elevator carries them down. Click a cabin to watch its automaton light up in step with the animation.",play:"Play",pause:"Pause",step:"Step",speed:["Speed: slow","Speed: normal","Speed: fast"],demo:"Run demo",rand:["Random passengers: off","Random passengers: on"],reset:"Reset",clock:"tick",hB:"Building, 12 floors, 4 elevators",hPax:"Send a passenger",lbF:"FROM",lbT:"TO",send:"Call elevator",hP:"Keypad inside",hPL:"Passengers",hA:"Automaton of",hS:"Current state",hAll:"All four automata",hK:"What kind of automaton is this?",kind:"A deterministic finite automaton (DFA), M = (Q, Σ, δ, q0, F). Each elevator has 12 × 5 × 2¹² = 245,760 states, so it is finite, and every state and input give exactly one next state, so it is deterministic. Σ is the 12 floor calls plus the clock tick t. A passenger is not part of the automaton: pressing a hall button or a cabin key is just an input symbol. q0 is floor 1, idle, no requests. F is every idle state with no requests (12 states). The diagram groups the states into 5 modes. A means a request above the floor, B a request below, ∅ means neither.",modes:{I:"idle",U:"up",D:"down",OU:"open",OD:"open"},lg1:"Pink button: call waiting, with the elevator that took it",lg2:"Click a cabin to follow it",acc:"q ∈ F",nacc:"q ∉ F",ready:"Waiting for input.",call:(k,a)=>`Input ${a}: L${k} adds floor ${a} to its requests. The mode does not change.`,ign:(k,a)=>`Input ${a}: doors of L${k} are open on floor ${a}, so nothing changes.`,tick:(k,a,b)=>`Input t: L${k} moves from mode ${a.m} to mode ${b.m}.`,why:{"I-I":"Nothing to do, stays idle.","I-U":"A request above, starts going up.","I-D":"A request below, starts going down.","I-OU":"This floor was requested, doors open.","U-U":"Passes a floor that nobody asked for.","D-D":"Passes a floor that nobody asked for.","U-OU":"Reaches a requested floor, doors open.","D-OD":"Reaches a requested floor, doors open.","OU-U":"Doors close, more requests above.","OD-D":"Doors close, more requests below.","OU-D":"Doors close, nothing above, turns down.","OD-U":"Doors close, nothing below, turns up.","OU-I":"Doors close, no requests left.","OD-I":"Doors close, no requests left."},st:{wait:"waiting",ride:"riding",done:"arrived"},floorLbl:"Pick up point, floor "},
-mn:{title:"Лифтний автомат Live",lang:"English",intro:"Зорчигч илгээнэ үү, жишээ нь 8 давхраас 1 рүү. Лифт 8 давхарт ирж, хүн суугаад 1-ийг дарж, лифт түүнийг доош аваачна. Лифт дээр дарж, автоматын асаж буй хэсгийг хөдөлгөөнтэй зэрэг харна уу.",play:"Ажиллуулах",pause:"Зогсоох",step:"Алхам",speed:["Хурд: удаан","Хурд: дунд","Хурд: хурдан"],demo:"Жишээ үзэх",rand:["Санамсаргүй зорчигч: идэвхгүй","Санамсаргүй зорчигч: идэвхтэй"],reset:"Дахин эхлэх",clock:"алхам",hB:"Барилга, 12 давхар, 4 лифт",hPax:"Зорчигч илгээх",lbF:"ХААНАЛАА",lbT:"ХААШАА",send:"Лифт дуудах",hP:"Лифт доторх товч",hPL:"Зорчигчид",hA:"Автомат:",hS:"Одоогийн төлөв",hAll:"Дөрвөн автомат",hK:"Энэ ямар автомат вэ?",kind:"Детерминистик төгсгөлөг автомат (DFA), M = (Q, Σ, δ, q0, F). Лифт бүр 12 × 5 × 2¹² = 245 760 төлөвтэй тул төгсгөлөг, төлөв ба оролт бүрд дараагийн төлөв яг нэг тул детерминистик. Σ нь 12 давхрын дуудлага ба цагийн алхам t. Зорчигч автоматын хэсэг биш, гадна товч эсвэл лифт доторх товч дарах нь зүгээр л оролтын тэмдэгт. q0 нь 1 давхарт зогсоо, дуудлагагүй. F нь зогсоо, дуудлагагүй 12 төлөв. Диаграм төлөвүүдийг 5 горимоор бүлэглэв. A нь давхраас дээш, B нь доош дуудлагатай, ∅ нь аль нь ч байхгүй гэсэн үг.",modes:{I:"зогсоо",U:"дээш",D:"доош",OU:"нээлттэй",OD:"нээлттэй"},lg1:"Ягаан товч: дуудлага хүлээгдэж байна, авсан лифтний дугаартай",lg2:"Лифт дээр дарж дагана",acc:"q ∈ F",nacc:"q ∉ F",ready:"Оролт хүлээж байна.",call:(k,a)=>`Оролт ${a}: L${k} ${a} давхрыг дуудлагад нэмнэ. Горим өөрчлөгдөхгүй.`,ign:(k,a)=>`Оролт ${a}: L${k} хаалга ${a} давхарт нээлттэй тул өөрчлөлтгүй.`,tick:(k,a,b)=>`Оролт t: L${k} ${a.m} горимоос ${b.m} горимд шилжив.`,why:{"I-I":"Дуудлагагүй тул зогсоно.","I-U":"Дээр дуудлага байгаа тул дээш явна.","I-D":"Доор дуудлага байгаа тул доош явна.","I-OU":"Энэ давхраас дуудсан тул хаалга нээнэ.","U-U":"Дуудаагүй давхрыг дайрч өнгөрнө.","D-D":"Дуудаагүй давхрыг дайрч өнгөрнө.","U-OU":"Дуудсан давхарт хүрч хаалга нээнэ.","D-OD":"Дуудсан давхарт хүрч хаалга нээнэ.","OU-U":"Хаалга хаагдаж, дээш үргэлжилнэ.","OD-D":"Хаалга хаагдаж, доош үргэлжилнэ.","OU-D":"Дээр дуудлагагүй, доош эргэнэ.","OD-U":"Доор дуудлагагүй, дээш эргэнэ.","OU-I":"Дуудлага дууссан тул зогсоно.","OD-I":"Дуудлага дууссан тул зогсоно."},st:{wait:"хүлээж байна",ride:"лифтэнд",done:"хүрсэн"},floorLbl:"Хүн авах давхар "}};
+mn:{lang:"English",sub:"Цахилгаан шатны төгсгөлөг автомат",
+ s1:"1. Зорчигч хаанаас хаашаа явахыг сонго.",s2:"2. «Лифт дуудах» товчийг дар.",s3:"3. Лифт хөдлөхөд баруун талын автомат хэрхэн асаж байгааг хар.",
+ hPax:"Зорчигч илгээх",lbF:"Хаанаас",lbT:"Хаашаа",send:"Лифт дуудах",
+ play:"Ажиллуулах",pause:"Түр зогсоох",step:"Нэг алхам",speed:["Хурд: удаан","Хурд: дунд","Хурд: хурдан"],demo:"Жишээ үзэх",rand:["Санамсаргүй зорчигч: идэвхгүй","Санамсаргүй зорчигч: идэвхтэй"],reset:"Эхнээс нь",clock:"Алхам",
+ hB:"Барилга: 12 давхар, 4 лифт",lg1:"Гэрэлтсэн дугуй товч нь дуудлага хүлээгдэж байгааг, доторх дугаар нь аль лифт авснаа харуулна. Лифт дээр дарвал тэр лифтний автомат баруун талд гарна.",
+ hA:"Автоматын диаграм",lgA:"A: давхраас дээш дуудлага байна. B: давхраас доош дуудлага байна. ∅: хоёулаа байхгүй. Гэрэлтсэн дугуй нь лифтний одоогийн горим.",x:["хүрэв","хүрэв","явсаар","явсаар"],
+ hNow:"Одоо юу болж байна?",hPL:"Зорчигчид",
+ hMore:"Нарийн мэдээлэл (хичээлийн тэмдэглэгээ)",hQ:"Одоогийн төлөв",lgR:"Дуудсан давхрууд. Цагаан нь лифт байгаа давхар.",hP:"Лифт доторх товч",hAll:"Дөрвөн лифтний төлөв",hK:"Энэ ямар автомат вэ?",
+ kind:"Энэ бол детерминистик төгсгөлөг автомат (DFA). Лифт бүр 245 760 төлөвтэй. Төлөв нь давхар, горим, дуудсан давхрууд гэсэн гурваас бүрдэнэ. Оролт нь 1-ээс 12 давхрын дуудлага ба цагийн алхам t. Эхлэх төлөв нь 1 давхарт зогсож байгаа, дуудлагагүй байдал. Хүлээн авах төлөв нь зогсож байгаа, дуудлагагүй байдал. Зорчигч автоматын хэсэг биш. Товч дарах бүр автомат руу оролт өгнө.",
+ modes:{I:"зогсоо",U:"дээш",D:"доош",OU:"нээлттэй",OD:"нээлттэй"},
+ acc:"Бүх дуудлага биелсэн (q ∈ F)",nacc:"Ажиллаж байна",ready:"Лифтүүд бэлэн. Зорчигч илгээнэ үү.",
+ st:{wait:"хүлээж байна",ride:"лифтэнд",done:"хүрсэн"},floorLbl:"Хүн авах давхар ",
+ fPax:p=>`Зорчигч #${p.id} ${p.from} давхраас L${p.k+1}-ийг дуудлаа. Явах газар: ${p.to}.`,
+ fBoard:p=>`Зорчигч #${p.id} L${p.k+1}-д суугаад ${p.to}-ийг дарлаа.`,
+ fArrive:p=>`Зорчигч #${p.id} ${p.to} давхарт хүрч, лифтээс гарлаа.`,
+ tick:{"I-I":k=>`L${k} зогсож байна. Дуудлага алга.`,"I-U":k=>`L${k} дээш явж эхэллээ. Дээр дуудлага байна.`,"I-D":k=>`L${k} доош явж эхэллээ. Доор дуудлага байна.`,"I-OU":k=>`L${k} хаалгаа нээлээ. Энэ давхраас дуудсан байна.`,"U-U":k=>`L${k} дээш явж байна. Энэ давхарт зогсохгүй.`,"D-D":k=>`L${k} доош явж байна. Энэ давхарт зогсохгүй.`,"U-OU":k=>`L${k} дуудсан давхарт хүрч, хаалгаа нээлээ.`,"D-OD":k=>`L${k} дуудсан давхарт хүрч, хаалгаа нээлээ.`,"OU-U":k=>`L${k} хаалгаа хаагаад дээш үргэлжлүүлж байна.`,"OD-D":k=>`L${k} хаалгаа хаагаад доош үргэлжлүүлж байна.`,"OU-D":k=>`L${k} хаалгаа хаалаа. Дээр дуудлага алга тул доош эргэв.`,"OD-U":k=>`L${k} хаалгаа хаалаа. Доор дуудлага алга тул дээш эргэв.`,"OU-I":k=>`L${k} хаалгаа хаалаа. Дуудлага үлдээгүй тул зогслоо.`,"OD-I":k=>`L${k} хаалгаа хаалаа. Дуудлага үлдээгүй тул зогслоо.`},
+ call:(k,a)=>`L${k} ${a} давхрыг дуудлагадаа нэмлээ.`,ign:(k,a)=>`L${k}-ийн хаалга ${a} давхарт нээлттэй байна. Юу ч өөрчлөгдсөнгүй.`},
+en:{lang:"Монгол",sub:"A finite automaton for an elevator",
+ s1:"1. Choose where the passenger starts and where they go.",s2:"2. Press “Call elevator”.",s3:"3. Watch the automaton on the right light up while the elevator moves.",
+ hPax:"Send a passenger",lbF:"From",lbT:"To",send:"Call elevator",
+ play:"Play",pause:"Pause",step:"One step",speed:["Speed: slow","Speed: normal","Speed: fast"],demo:"Run demo",rand:["Random passengers: off","Random passengers: on"],reset:"Start over",clock:"Step",
+ hB:"Building: 12 floors, 4 elevators",lg1:"A glowing round button means a call is waiting, and the number inside is the elevator that took it. Click an elevator to see its automaton on the right.",
+ hA:"State diagram",lgA:"A: a request above the floor. B: a request below. ∅: neither. The glowing circle is the elevator's current mode.",x:["arrived","arrived","passing","passing"],
+ hNow:"What is happening now?",hPL:"Passengers",
+ hMore:"Details (course notation)",hQ:"Current state",lgR:"Requested floors. White marks the elevator's floor.",hP:"Keypad inside",hAll:"All four elevators",hK:"What kind of automaton is this?",
+ kind:"This is a deterministic finite automaton (DFA). Each elevator has 245,760 states. A state has three parts: the floor, the mode and the requested floors. The inputs are the floor calls 1 to 12 and the clock tick t. The start state is floor 1, idle, no requests. The accepting states are idle with no requests. A passenger is not part of the automaton. Every button press is just an input to it.",
+ modes:{I:"idle",U:"up",D:"down",OU:"open",OD:"open"},
+ acc:"All calls served (q ∈ F)",nacc:"Working",ready:"The elevators are ready. Send a passenger.",
+ st:{wait:"waiting",ride:"riding",done:"arrived"},floorLbl:"Pick up point, floor ",
+ fPax:p=>`Passenger #${p.id} calls L${p.k+1} from floor ${p.from}. Going to ${p.to}.`,
+ fBoard:p=>`Passenger #${p.id} boards L${p.k+1} and presses ${p.to}.`,
+ fArrive:p=>`Passenger #${p.id} reaches floor ${p.to} and gets out.`,
+ tick:{"I-I":k=>`L${k} is idle. No requests.`,"I-U":k=>`L${k} starts going up. There is a request above.`,"I-D":k=>`L${k} starts going down. There is a request below.`,"I-OU":k=>`L${k} opens its doors. This floor was requested.`,"U-U":k=>`L${k} is going up and does not stop here.`,"D-D":k=>`L${k} is going down and does not stop here.`,"U-OU":k=>`L${k} reaches a requested floor and opens its doors.`,"D-OD":k=>`L${k} reaches a requested floor and opens its doors.`,"OU-U":k=>`L${k} closes its doors and keeps going up.`,"OD-D":k=>`L${k} closes its doors and keeps going down.`,"OU-D":k=>`L${k} closes its doors. Nothing above, so it turns down.`,"OD-U":k=>`L${k} closes its doors. Nothing below, so it turns up.`,"OU-I":k=>`L${k} closes its doors and stops. No requests left.`,"OD-I":k=>`L${k} closes its doors and stops. No requests left.`},
+ call:(k,a)=>`L${k} adds floor ${a} to its requests.`,ign:(k,a)=>`The doors of L${k} are open on floor ${a}. Nothing changes.`}};
 const $=id=>document.getElementById(id),root=document.documentElement;
-let lang="mn",lifts,hall,lastT,lastEv,seq,time,sel=0,playing=true,sp=1,script=false,rand=false,timer,pax=[],paxId=0;
+let lang="mn",lifts,hall,lastT,lastEv,seq,time,sel=0,playing=true,sp=1,script=false,rand=false,timer,pax=[],paxId=0,feed=[];
 const PS=[2000,1200,700];
 const SCRIPT={0:[["p",8,1]],1:[["p",12,5]],3:[["p",3,10]],7:[["p",1,7]],12:[["p",6,2]]};
-function reset(){lifts=Array.from({length:L},()=>({f:1,m:"I",r:0}));hall={};lastT=[null,null,null,null];lastEv=[null,null,null,null];seq=0;time=0;script=false;sel=0;pax=[];paxId=0}
+function say(fn){feed.unshift(fn);feed.length=Math.min(feed.length,5)}
+function reset(){lifts=Array.from({length:L},()=>({f:1,m:"I",r:0}));hall={};lastT=[null,null,null,null];lastEv=[null,null,null,null];seq=0;time=0;script=false;sel=0;pax=[];paxId=0;feed=[]}
 function input(k,a){const p=lifts[k],n=delta(p,a);lifts[k]=n;(a==="t"?lastT:lastEv)[k]={p,n,a,seq:++seq}}
 function hallCall(f){let k=hall[f];if(k===undefined){const key=i=>eta(lifts[i],f)*1000+lifts[i].r.toString(2).replace(/0/g,"").length*10+i;k=[0,1,2,3].sort((a,b)=>key(a)-key(b))[0];input(k,f);if(!(isOpen(lifts[k])&&lifts[k].f===f))hall[f]=k}else lastEv[k]={p:lifts[k],n:lifts[k],a:f,seq:++seq};sel=k;return k}
 function carCall(k,f){input(k,f)}
-function addPax(from,to){if(from===to)return;const k=hallCall(from);pax.push({id:++paxId,from,to,k,state:"wait"});serve()}
+function addPax(from,to){if(from===to)return;const k=hallCall(from),p={id:++paxId,from,to,k,state:"wait"};pax.push(p);say(t=>t.fPax(p));serve()}
 function serve(){for(const p of pax){const s=lifts[p.k];
- if(p.state==="wait"&&isOpen(s)&&s.f===p.from){p.state="ride";carCall(p.k,p.to)}
- else if(p.state==="ride"&&isOpen(s)&&s.f===p.to){p.state="done"}}}
+ if(p.state==="wait"&&isOpen(s)&&s.f===p.from){p.state="ride";carCall(p.k,p.to);say(t=>t.fBoard(p))}
+ else if(p.state==="ride"&&isOpen(s)&&s.f===p.to){p.state="done";say(t=>t.fArrive(p))}}}
 function tick(){
  if(script&&SCRIPT[time])for(const x of SCRIPT[time])addPax(x[1],x[2]);
  if(rand&&Math.random()<.3&&pax.filter(p=>p.state!=="done").length<6){const f=1+Math.floor(Math.random()*N);let g=1+Math.floor(Math.random()*N);if(g===f)g=f%N+1;addPax(f,g)}
  const busy=lifts.some(s=>!accept(s));
- if(busy){for(let k=0;k<L;k++)input(k,"t");for(const f in hall){const s=lifts[hall[f]];if(isOpen(s)&&s.f===+f)delete hall[f]}time++;serve()}
+ if(busy){for(let k=0;k<L;k++)input(k,"t");for(const f in hall){const s=lifts[hall[f]];if(isOpen(s)&&s.f===+f)delete hall[f]}time++;
+  const tk=lastT[sel];if(tk){const key=tk.p.m+"-"+tk.n.m,k=sel+1;if(key!=="I-I")say(t=>t.tick[key](k))}
+  serve()}
  if(script&&time>12&&lifts.every(accept)&&pax.every(p=>p.state==="done"))script=false;
  render(busy);return busy}
 function schedule(){clearInterval(timer);root.style.setProperty("--P",PS[sp]+"ms");if(playing)timer=setInterval(()=>{if(script||rand||lifts.some(s=>!accept(s)))tick()},PS[sp])}
@@ -166,18 +224,19 @@ $("send").onclick=()=>{let a=+$("pf").value,b=+$("pt").value;if(a===b){b=a===1?2
 const reqs=s=>Array.from({length:N},(_,i)=>i+1).filter(f=>s.r&bit(f));
 const qs=s=>`(${s.f}, ${s.m}, {${reqs(s).join(",")}})`;
 const dot=$("dot");
-function pulse(path,dur,done){
+function pulse(path,dur){
  const len=path.getTotalLength(),t0=performance.now();
- function fr(now){const x=Math.min(1,(now-t0)/dur),p=path.getPointAtLength(len*x);dot.setAttribute("cx",p.x);dot.setAttribute("cy",p.y);if(x<1)requestAnimationFrame(fr);else{dot.setAttribute("cx",-20);dot.setAttribute("cy",-20);done&&done()}}
+ function fr(now){const x=Math.min(1,(now-t0)/dur),p=path.getPointAtLength(len*x);dot.setAttribute("cx",p.x);dot.setAttribute("cy",p.y);if(x<1)requestAnimationFrame(fr);else{dot.setAttribute("cx",-20);dot.setAttribute("cy",-20)}}
  requestAnimationFrame(fr)}
 let nodeTimer;
-const callTxt=(t,x,k)=>(isOpen(x.p)&&x.a===x.p.f?t.ign:t.call)(k+1,x.a);
 function render(animate){
  const t=T[lang],s=lifts[sel],P=PS[sp];
- document.documentElement.lang=lang==="mn"?"mn":"en";
- for(const id of ["title","intro","demo","reset","step","hB","hS","hAll","hK","kind","lang","lg1","lg2","hPax","lbF","lbT","send","hPL"])$(id).textContent=t[id];
- $("play").textContent=playing?t.pause:t.play;$("speed").textContent=t.speed[sp];$("rand").textContent=t.rand[+rand];$("rand").className=rand?"on":"";$("clock").textContent=`${t.clock} ${time}`;
- $("hP").textContent=`${t.hP} L${sel+1}`;$("hA").textContent=`${t.hA} L${sel+1}`;
+ root.lang=lang;
+ for(const id of ["sub","lang","s1","s2","s3","hPax","lbF","lbT","send","demo","reset","step","hB","lg1","hA","lgA","hNow","hPL","hMore","hQ","lgR","hAll","hK","kind"])$(id).textContent=t[id];
+ $("play").textContent=playing?t.pause:t.play;$("speed").textContent=t.speed[sp];$("rand").textContent=t.rand[+rand];$("rand").className=rand?"on":"";
+ $("clock").textContent=`${t.clock} ${String(time).padStart(3,"0")}`;
+ $("hP").textContent=`${t.hP} L${sel+1}`;$("hA").textContent=`${t.hA}: L${sel+1}`;
+ ["x1","x2","x3","x4"].forEach((id,i)=>$(id).textContent=t.x[i]);
  for(const m in t.modes)$("t"+m).textContent=t.modes[m];
  for(let f=1;f<=N;f++){const on=f in hall;hb[f].classList.toggle("on",on);hb[f].firstChild.textContent=on?"L"+(hall[f]+1):"";hb[f].setAttribute("aria-label",t.floorLbl+f);
   const w=pax.filter(p=>p.state==="wait"&&p.from===f).map(p=>"→"+p.to);wt[f].textContent=w.length>2?w.slice(0,2).join(" ")+"+":w.join(" ");
@@ -190,16 +249,17 @@ function render(animate){
  clearTimeout(nodeTimer);
  const tk=lastT[sel],ev=lastEv[sel],fresh=animate===true&&tk;
  const target="n-"+s.m,setNode=()=>{document.querySelectorAll(".nd.on").forEach(e=>e.classList.remove("on"));$(target).classList.add("on")};
- const why=[],dl=[];
- if(fresh){const key=tk.p.m+"-"+tk.n.m,edge=$(key);why.push(t.tick(sel+1,tk.p,tk.n)+" "+(t.why[key]||""));dl.push(`δ(${qs(tk.p)}, t) = ${qs(tk.n)}`);
+ const dl=[];
+ if(fresh){const key=tk.p.m+"-"+tk.n.m,edge=$(key);dl.push(`δ(${qs(tk.p)}, t) = ${qs(tk.n)}`);
   if(edge){edge.classList.add("on");pulse(edge,P*.8);nodeTimer=setTimeout(setNode,P*.8);setTimeout(()=>edge.classList.remove("on"),P*.95)}else setNode();
-  if(ev&&ev.seq>tk.seq){why.push(callTxt(t,ev,sel));dl.push(`δ(${qs(ev.p)}, ${ev.a}) = ${qs(ev.n)}`)}}
- else{setNode();const x=tk&&ev?(ev.seq>tk.seq?ev:tk):(tk||ev);
-  if(x){if(x.a==="t"){const key=x.p.m+"-"+x.n.m;why.push(t.tick(sel+1,x.p,x.n)+" "+(t.why[key]||""))}else why.push(callTxt(t,x,sel));dl.push(`δ(${qs(x.p)}, ${x.a}) = ${qs(x.n)}`)}}
- $("why").textContent=why.length?why.join(" "):t.ready;$("dl").textContent=dl.join("\n");$("q").textContent=`q = ${qs(s)}`;
+  if(ev&&ev.seq>tk.seq)dl.push(`δ(${qs(ev.p)}, ${ev.a}) = ${qs(ev.n)}`)}
+ else{setNode();const x=tk&&ev?(ev.seq>tk.seq?ev:tk):(tk||ev);if(x)dl.push(`δ(${qs(x.p)}, ${x.a}) = ${qs(x.n)}`)}
+ $("dl").textContent=dl.join("\n");$("q").textContent=`q = ${qs(s)}`;
+ $("now").textContent=feed.length?feed[0](t):t.ready;
+ $("feed").textContent="";feed.slice(1,5).forEach(fn=>el("li","",$("feed")).textContent=fn(t));
  const ac=accept(s);$("acc").textContent=ac?t.acc:t.nacc;$("acc").className="badge"+(ac?" ok":"");
  $("all").textContent="";lifts.forEach((c,k)=>{const tr=el("tr",k===sel?"on":"",$("all"));for(const v of ["L"+(k+1),qs(c),accept(c)?"∈ F":""])el("td","",tr).textContent=v;tr.onclick=()=>{sel=k;render(false)}});
- $("plist").textContent="";for(const p of pax.slice(-6).reverse()){const tr=el("tr","",$("plist"));el("td","",tr).textContent="#"+p.id;el("td","",tr).textContent=`${p.from} → ${p.to}`;el("td","",tr).textContent="L"+(p.k+1);const c=el("td","",tr),sp=el("span","st "+p.state,c);sp.textContent=t.st[p.state]}}
+ $("plist").textContent="";for(const p of pax.slice(-5).reverse()){const tr=el("tr","",$("plist"));el("td","",tr).textContent="#"+p.id;el("td","",tr).textContent=`${p.from} → ${p.to}`;el("td","",tr).textContent="L"+(p.k+1);const c=el("td","",tr),b=el("span","st "+p.state,c);b.textContent=t.st[p.state]}}
 $("play").onclick=()=>{playing=!playing;schedule();render(false)};
 $("step").onclick=()=>{playing=false;schedule();tick()};
 $("speed").onclick=()=>{sp=(sp+1)%3;schedule();render(false)};
