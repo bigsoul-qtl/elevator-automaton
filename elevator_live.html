@@ -1,23 +1,23 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body>
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body><title>Цахилгаан шатны автомат</title>
 
 <style>
 :root{color-scheme:dark;--bg:#1a1620;--box:#231e2b;--box2:#2c2536;--ink:#e9e5ef;--mut:#a79fb5;--v1:#7b5cb8;--v2:#a68ae0;--v3:#c9b6f2;--glow:transparent;--edge:#3d3548;--H:46px;--P:1200ms;
- --serif:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--body:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--led:ui-monospace,Consolas,"Courier New",monospace}
+ --serif:"Times New Roman",Times,"Liberation Serif",serif;--body:"Times New Roman",Times,"Liberation Serif",serif;--led:"Times New Roman",Times,"Liberation Serif",serif}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--body);padding-block:20px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 var(--body);padding-block:20px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 main{max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
 p{margin:0}
 .banner{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--edge);padding-bottom:12px}
 .banner .t{flex:1;min-width:0}
-h1{font:600 24px/1.2 var(--body);margin:0}
-.sub{color:var(--mut);font-size:14px}
-button{font:inherit;font-size:14px;color:var(--ink);background:var(--box2);border:1px solid #4a4157;padding:6px 12px;cursor:pointer;border-radius:4px}
+h1{font:700 30px/1.2 var(--body);margin:0}
+.sub{color:var(--mut);font-size:16px}
+button{font:inherit;font-size:16px;color:var(--ink);background:var(--box2);border:1px solid #4a4157;padding:6px 12px;cursor:pointer;border-radius:4px}
 button:hover{background:#383046}
 button.on{background:var(--v1);border-color:var(--v1);color:#fff}
 button.big{background:var(--v1);border-color:var(--v1);color:#fff;font-size:15px;padding:7px 16px}
 button.big:hover{background:#8d6fcb}
 button:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--v3);outline-offset:2px}
-select{font:inherit;font-size:14px;color:var(--ink);background:var(--bg);border:1px solid #4a4157;padding:5px 8px;border-radius:4px}
+select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid #4a4157;padding:5px 8px;border-radius:4px}
 .box{background:var(--box);border:1px solid var(--edge);border-radius:6px;padding:14px;min-width:0}
 h2{font:600 16px/1.3 var(--body);margin:0 0 10px}
 summary{font:600 16px var(--body);cursor:pointer}
@@ -26,35 +26,29 @@ details[open] summary{margin-bottom:12px}
 .form{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .form label{color:var(--mut)}
 .bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.led{font:400 16px var(--led);color:var(--v3);margin-left:auto;font-variant-numeric:tabular-nums}
+.led{font:700 18px var(--led);color:var(--v3);margin-left:auto;font-variant-numeric:tabular-nums}
 .cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:16px;align-items:start}
 @media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
 .stack{display:flex;flex-direction:column;gap:16px;min-width:0}
 #wrap{display:grid;grid-template-columns:30px 80px repeat(4,minmax(0,1fr));column-gap:8px}
-.disp{font:600 18px var(--led);color:var(--v3);background:var(--bg);border:1px solid var(--edge);text-align:center;font-variant-numeric:tabular-nums;line-height:1.5}
+.disp{font:700 20px var(--led);color:var(--v3);background:var(--bg);border:1px solid var(--edge);text-align:center;font-variant-numeric:tabular-nums;line-height:1.5}
 .dsel{border-color:var(--v2);background:var(--box2)}
 #bld{position:relative;height:calc(var(--H)*12);grid-column:1/-1;margin-top:8px}
 .fl{position:absolute;left:0;right:0;height:var(--H);border-bottom:1px solid #2f2839;display:flex;align-items:center}
-.fl b{width:30px;text-align:right;font:500 14px var(--body);color:var(--mut);font-variant-numeric:tabular-nums}
+.fl b{width:30px;text-align:right;font:700 16px var(--body);color:var(--mut);font-variant-numeric:tabular-nums}
 .hall{margin-left:8px;width:26px;height:26px;padding:0;border-radius:50%;background:var(--bg);border:1px solid #5a4f69;position:relative;flex:none}
 .hall:hover{background:var(--bg)}
 .hall.on{background:var(--v1);border-color:var(--v2)}
-.hall i{position:absolute;inset:0;line-height:24px;text-align:center;font:600 10px var(--body);color:#fff;font-style:normal}
-.wt{margin-left:5px;font:500 11px var(--body);color:var(--v3);white-space:nowrap;overflow:hidden;max-width:44px}
+.hall i{position:absolute;inset:0;line-height:24px;text-align:center;font:700 12px var(--body);color:#fff;font-style:normal}
+.wt{margin-left:5px;font:700 13px var(--body);color:var(--v3);white-space:nowrap;overflow:hidden;max-width:44px}
 .wt:empty{display:none}
 .shaft{position:absolute;top:0;bottom:0;background:#15111a;border-inline:1px solid var(--edge)}
-.cab{position:absolute;left:5%;width:90%;height:calc(var(--H) - 6px);margin-top:3px;background:#5d4a85;border:1px solid #8a76b5;border-radius:2px;cursor:pointer;overflow:hidden;padding:0;transition:top calc(var(--P)*.8) linear}
-.cab:hover{background:#5d4a85}
+.cab{position:absolute;left:5%;width:90%;height:calc(var(--H) - 6px);margin-top:3px;background:#3a2f55;border:2px solid #8a76b5;border-radius:3px;cursor:pointer;padding:0;transition:top calc(var(--P)*.8) linear,background .3s}
+.cab:hover{background:#3a2f55}
+.cab.open{background:#d9cff0}
+.cab.open .tag{color:#1a1620}
 .cab.sel{border-color:#fff}
-.cab .in{position:absolute;left:8%;right:8%;top:5px;bottom:0;background:#d9cff0;display:flex;align-items:flex-end;justify-content:center;gap:4px;padding-bottom:1px}
-.pp{width:9px;height:17px;background:#3a2f55;border-radius:5px 5px 2px 2px;position:relative;flex:none}
-.pp::before{content:"";position:absolute;left:1px;top:-6px;width:7px;height:7px;border-radius:50%;background:#3a2f55}
-.cab .d{position:absolute;top:5px;bottom:0;width:46%;background:#46386a;transition:transform .5s ease;border:1px solid #6d5a9a}
-.cab .d.l{left:4%}.cab .d.r{right:4%}
-.cab.open .d.l{transform:translateX(-95%)}.cab.open .d.r{transform:translateX(95%)}
-.cab .lamp{position:absolute;top:0;left:0;right:0;height:4px}
-.cab.moving .lamp{background:var(--v3)}
-.cab .tag{position:absolute;right:3px;bottom:2px;font:600 10px var(--body);color:#fff;background:rgba(20,15,30,.8);padding:0 4px;z-index:2;white-space:nowrap}
+.cab .tag{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 15px var(--body);color:#fff;white-space:nowrap}
 .note{margin-top:12px;color:var(--mut);font-size:13px}
 svg{width:100%;height:auto;display:block}
 .e{fill:none;stroke:#4a4157;stroke-width:1.6;marker-end:url(#a);transition:stroke .15s}
@@ -64,24 +58,24 @@ svg{width:100%;height:auto;display:block}
 svg text{fill:var(--ink);text-anchor:middle;font-family:var(--body)}
 svg .big{font:600 20px var(--body)}svg .sub2{font-size:12px;fill:var(--mut)}svg .el{font:600 13px var(--body);fill:var(--mut)}
 #dot{fill:#fff}
-.now{font:500 17px/1.4 var(--body);min-height:52px;background:var(--box2);border-radius:4px;padding:10px 12px}
+.now{font:500 19px/1.4 var(--body);min-height:52px;background:var(--box2);border-radius:4px;padding:10px 12px}
 #feed{list-style:none;margin:10px 0 0;padding:0;color:var(--mut);font-size:13.5px}
 #feed li{padding:4px 0;border-top:1px solid var(--edge)}
-table{width:100%;border-collapse:collapse;font-size:14px}td{padding:6px 8px;border-top:1px solid var(--edge)}tr.on td{background:var(--box2)}
+table{width:100%;border-collapse:collapse;font-size:16px}td{padding:6px 8px;border-top:1px solid var(--edge)}tr.on td{background:var(--box2)}
 .st{font-size:12px;padding:1px 8px;border:1px solid #5a4f69;border-radius:10px;color:var(--mut)}.st.ride{background:var(--v1);border-color:var(--v1);color:#fff}.st.done{border-color:#6bbf8a;color:#6bbf8a}
 .regs{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;margin:10px 0}
 .regs span{border:1px solid var(--edge);text-align:center;font-size:13px;padding:3px 0;color:var(--mut)}
 .regs span.req{border-color:var(--v2);color:var(--v3)}.regs span.here{background:var(--v2);color:#1a1620}
-.tup{font:400 15px var(--led);color:var(--v3);overflow-wrap:anywhere}
-.delta{font:400 13px var(--led);color:var(--mut);white-space:pre-line;overflow-wrap:anywhere}
+.tup{font:400 17px var(--led);color:var(--v3);overflow-wrap:anywhere}
+.delta{font:400 15px var(--led);color:var(--mut);white-space:pre-line;overflow-wrap:anywhere}
 .badge{display:inline-block;font-size:13px;padding:2px 10px;border:1px solid var(--edge);border-radius:10px;color:var(--mut)}.badge.ok{color:#6bbf8a;border-color:#6bbf8a}
 #pad{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:10px 0}
 .cols2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}@media(max-width:760px){.cols2{grid-template-columns:1fr}}
 .h3{font:600 14px var(--body);margin:0 0 8px;color:var(--mut)}
-@media(prefers-reduced-motion:reduce){.cab,.cab .d{transition-duration:.01s}}
+@media(prefers-reduced-motion:reduce){.cab{transition-duration:.01s}}
 </style>
 <main>
- <header class="banner"><div class="t"><h1>Elevator Automaton</h1><p class="sub" id="sub"></p></div><button id="lang"></button></header>
+ <header class="banner"><div class="t"><h1>Цахилгаан шатны автомат</h1><p class="sub" id="sub"></p></div></header>
  <div class="steps"><p id="s1"></p><p id="s2"></p><p id="s3"></p></div>
  <section class="box"><h2 id="hPax"></h2>
   <div class="form"><label id="lbF" for="pf"></label><select id="pf"></select><label id="lbT" for="pt"></label><select id="pt"></select><button class="big" id="send"></button></div></section>
@@ -142,7 +136,7 @@ function delta(s,a){
 function eta(s,f){s=delta(s,f);let n=0;while(!(isOpen(s)&&s.f===f)){s=delta(s,"t");n++}return n}
 /*END*/
 const T={
-mn:{lang:"English",sub:"Цахилгаан шатны төгсгөлөг автомат",
+mn:{lang:"English",sub:"Төгсгөлөг автомат (DFA)",
  s1:"1. Зорчигч хаанаас хаашаа явахыг сонго.",s2:"2. «Лифт дуудах» товчийг дар.",s3:"3. Лифт хөдлөхөд баруун талын автомат хэрхэн асаж байгааг хар.",
  hPax:"Зорчигч илгээх",lbF:"Хаанаас",lbT:"Хаашаа",send:"Лифт дуудах",
  play:"Ажиллуулах",pause:"Түр зогсоох",step:"Нэг алхам",speed:["Хурд: удаан","Хурд: дунд","Хурд: хурдан"],demo:"Жишээ үзэх",rand:["Санамсаргүй зорчигч: идэвхгүй","Санамсаргүй зорчигч: идэвхтэй"],reset:"Эхнээс нь",clock:"Алхам",
@@ -203,7 +197,7 @@ function el(tag,cls,parent){const e=document.createElement(tag);if(cls)e.classNa
 const hb={},wt={},cars=[],disp=[],pad=[],regs=[];
 for(let f=N;f>=1;f--){const r=el("div","fl",$("bld"));r.style.top=`calc(var(--H)*${N-f})`;el("b","",r).textContent=f;const b=el("button","hall",r);b.append(document.createElement("i"));b.onclick=()=>{$("pf").value=f;if($("pt").value==f)$("pt").value=f===1?2:1};hb[f]=b;wt[f]=el("span","wt",r)}
 for(let k=0;k<L;k++){const sh=el("div","shaft",$("bld"));sh.style.left=`calc(118px + (100% - 118px - 24px) / 4 * ${k} + ${k*8}px)`;sh.style.width="calc((100% - 118px - 24px) / 4)";
- const c=el("button","cab",sh);c.innerHTML='<span class="lamp"></span><span class="in"></span><span class="d l"></span><span class="d r"></span><span class="tag"></span>';c.onclick=()=>{sel=k;render(false)};cars.push(c);disp.push($("d"+k))}
+ const c=el("button","cab",sh);c.innerHTML='<span class="tag"></span>';c.onclick=()=>{sel=k;render(false)};cars.push(c);disp.push($("d"+k))}
 for(let f=1;f<=N;f++){const b=el("button","",$("pad"));b.textContent=f;b.onclick=()=>{carCall(sel,f);serve();render(false)};pad.push(b);regs.push(el("span","",$("regs")));for(const id of ["pf","pt"]){const o=el("option","",$(id));o.value=f;o.textContent=f}}
 $("pf").value=8;$("pt").value=1;
 $("send").onclick=()=>{let a=+$("pf").value,b=+$("pt").value;if(a===b){b=a===1?2:1;$("pt").value=b}addPax(a,b);render(false)};
@@ -218,7 +212,7 @@ let nodeTimer;
 function render(animate){
  const t=T[lang],s=lifts[sel],P=PS[sp];
  root.lang=lang;
- for(const id of ["sub","lang","s1","s2","s3","hPax","lbF","lbT","send","demo","reset","step","hB","lg1","hA","lgA","hNow","hPL","hMore","hQ","lgR","hAll","hK","kind"])$(id).textContent=t[id];
+ for(const id of ["sub","s1","s2","s3","hPax","lbF","lbT","send","demo","reset","step","hB","lg1","hA","lgA","hNow","hPL","hMore","hQ","lgR","hAll","hK","kind"])$(id).textContent=t[id];
  $("play").textContent=playing?t.pause:t.play;$("speed").textContent=t.speed[sp];$("rand").textContent=t.rand[+rand];$("rand").className=rand?"on":"";
  $("clock").textContent=`${t.clock} ${String(time).padStart(3,"0")}`;
  $("hP").textContent=`${t.hP} L${sel+1}`;$("hA").textContent=`${t.hA}: L${sel+1}`;
@@ -228,7 +222,6 @@ function render(animate){
   const w=pax.filter(p=>p.state==="wait"&&p.from===f).map(p=>"→"+p.to);wt[f].textContent=w.length>2?w.slice(0,2).join(" ")+"+":w.join(" ");
   const rq=!!(s.r&bit(f));pad[f-1].classList.toggle("on",rq);regs[f-1].textContent=f;regs[f-1].className=s.f===f?"here":rq?"req":""}
  lifts.forEach((c,k)=>{const e=cars[k],riders=pax.filter(p=>p.state==="ride"&&p.k===k);e.style.top=`calc(var(--H)*${N-c.f})`;e.classList.toggle("open",isOpen(c));e.classList.toggle("moving",c.m==="U"||c.m==="D");e.classList.toggle("sel",k===sel);
-  e.querySelector(".in").innerHTML=riders.slice(0,3).map(()=>'<span class="pp"></span>').join("");
   e.querySelector(".tag").textContent="L"+(k+1)+(riders.length?" →"+riders.map(p=>p.to).join(","):"");
   e.setAttribute("aria-label",`L${k+1} ${qs(c)}`);disp[k].textContent=c.f;disp[k].classList.toggle("dsel",k===sel)});
  document.querySelectorAll(".e.on").forEach(e=>e.classList.remove("on"));
@@ -253,7 +246,6 @@ $("rand").onclick=()=>{rand=!rand;render(false)};
 function runDemo(){reset();script=true;playing=true;schedule();render(false)}
 $("demo").onclick=runDemo;
 $("reset").onclick=()=>{reset();rand=false;playing=true;schedule();render(false)};
-$("lang").onclick=()=>{lang=lang==="en"?"mn":"en";render(false)};
 runDemo();
 </script>
 </body></html>
